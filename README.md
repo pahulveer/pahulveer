@@ -11,15 +11,11 @@
 
 <br />
 
-<img src="./assets/achievements.svg" alt="CS Milestones &amp; Achievements" width="100%" />
-
-<br /><br />
-
 <a href="https://github.com/pahulveer/Paradox-OS"><img src="./assets/work-paradox.svg" alt="Paradox OS" width="49.2%" /></a>
 <a href="https://github.com/pahulveer/Vicarius"><img src="./assets/work-vicarius.svg" alt="Vicarius" width="49.2%" /></a>
 <br />
 <a href="https://github.com/pahulveer?tab=repositories"><img src="./assets/work-kinesis.svg" alt="Kinesis" width="49.2%" /></a>
-<a href="https://github.com/pahulveer/Neural"><img src="./assets/work-neural.svg" alt="Neural" width="49.2%" /></a>
+<a href="https://neural-dun.vercel.app"><img src="./assets/work-neural.svg" alt="Neural" width="49.2%" /></a>
 <br />
 <a href="https://klear-zeta.vercel.app"><img src="./assets/work-klear.svg" alt="Klear" width="49.2%" /></a>
 <a href="https://aura-hivestay.vercel.app"><img src="./assets/work-aurahive.svg" alt="Aura Hive Stay" width="49.2%" /></a>
@@ -33,9 +29,5 @@
 <p align="center">
   <img src="https://raw.githubusercontent.com/pahulveer/pahulveer/output/mecha-commits.svg" alt="Contribution Telemetry Mecha" width="100%" />
 </p>
-
-<br />
-
-<sub><code>Pahulveer Singh · CREBERUS · @creberus.dev</code></sub>
 
 </div>

@@ -308,22 +308,7 @@ const monthTicks = months
   })
   .join("");
 
-const leftCaption = textPath(
-  displayFont,
-  "CONTRIBUTION TELEMETRY // TARGETING ACTIVE COMMITS",
-  72,
-  28,
-  14.5,
-  { letterSpacing: 1.4, fill: "#8B949E" }
-);
-const rightReadout = textPath(
-  displayFont,
-  `[${totalCommits}] COMMITS INDEXED`,
-  1128,
-  28,
-  14.5,
-  { letterSpacing: 1.4, fill: "#F0F6FC", align: "right" }
-);
+const leftCaption = `<text x="72" y="28" class="m" font-size="10" letter-spacing="1.4" fill="#7D8590">COMMIT ACTIVITY</text>`;
 
 // ----------------------------------------------------------------------------
 // 6. Assemble & Write dist/mecha-commits.svg
@@ -350,7 +335,6 @@ ${perShotCss.join("")}
 <rect width="1200" height="280" fill="#0D1117"/>
 <line x1="72" y1="36" x2="1128" y2="36" stroke="#21262D" stroke-width="1" shape-rendering="crispEdges"/>
 ${leftCaption}
-${rightReadout}
 ${monthTicks}
 ${cellsSvg.join("")}
 <rect x="68" y="56" width="2" height="140" fill="#F97316" class="scan-reset"/>

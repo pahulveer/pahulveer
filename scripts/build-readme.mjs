@@ -254,19 +254,18 @@ function buildHero() {
 
   <!-- Left 68%: Editorial Hierarchy -->
   <g>
-    <circle cx="40" cy="64" r="2.8" fill="#F97316"/>
-    <text x="52" y="68" class="mono" font-size="12" letter-spacing="1.6" fill="#7D8590">PAHULVEER SINGH · B.TECH CSE</text>
+    <text x="36" y="68" class="mono" font-size="12" letter-spacing="1.6" fill="#7D8590">PAHULVEER SINGH</text>
 
     <g class="title-reveal">
       ${titleObj.svg}
     </g>
 
-    <text x="36" y="196" class="mono" font-size="14" fill="#F0F6FC">Systems, Wayland Desktop Architecture &amp; Full-Stack Web Engineering.</text>
+    <text x="36" y="196" class="mono" font-size="14" fill="#F0F6FC">C++ utilities, Wayland desktops, and web software.</text>
 
     <line x1="36" y1="222" x2="760" y2="222" stroke="#21262D" stroke-width="1" shape-rendering="crispEdges"/>
 
     <text x="36" y="248" class="mono" font-size="12" fill="#7D8590">
-      Wayland / Hyprland  ·  C++20 / SDL3  ·  Next.js / Three.js  ·  <tspan fill="#F97316">@creberus.dev</tspan>
+      Hyprland / QML  ·  C++20 / SDL3  ·  Next.js / React  ·  <tspan fill="#F97316">@creberus.dev</tspan>
     </text>
   </g>
 
@@ -429,12 +428,11 @@ function workCard({ file, cat, title, l1, l2, l3, tags, schematic, extraCss = ""
   ${titleObj.svg}
 
   <!-- Description -->
-  <text x="26" y="114" class="mono" font-size="12" fill="#7D8590">${escapeXml(l1)}</text>
-  <text x="26" y="134" class="mono" font-size="12" fill="#7D8590">${escapeXml(l2)}</text>
-  <text x="26" y="154" class="mono" font-size="12" fill="#7D8590">${escapeXml(l3)}</text>
+  <text x="26" y="118" class="mono" font-size="12" fill="#7D8590">${escapeXml(l1)}</text>
+  <text x="26" y="140" class="mono" font-size="12" fill="#7D8590">${escapeXml(l2)}</text>
 
   <!-- Understated Inline Tags -->
-  <text x="26" y="190" class="mono" font-size="11.5" fill="#F0F6FC" opacity="0.55">${escapeXml(tags)}</text>
+  <text x="26" y="186" class="mono" font-size="11.5" fill="#F0F6FC" opacity="0.55">${escapeXml(tags)}</text>
 
   <!-- Quiet Top-Right Domain Schematic (x=488..564, y=22..78) -->
   <g>
@@ -449,12 +447,11 @@ function buildWorkCards() {
     "work-paradox.svg",
     workCard({
       file: "work-paradox.svg",
-      cat: "LINUX DESKTOP",
+      cat: "WAYLAND · QML",
       title: "PARADOX OS",
-      l1: "Custom Hyprland & Quickshell (QML/JS) desktop",
-      l2: "environment featuring native tools (Rift, Odin,",
-      l3: "Vault, Shutter) and 5 UI realms.",
-      tags: "Hyprland · Quickshell · QML / JS",
+      l1: "Custom Hyprland and Quickshell desktop environment",
+      l2: "with native shell tools (Rift, Odin, Vault, Shutter).",
+      tags: "Hyprland · Quickshell · QML",
       delay: "0s",
       extraCss: `
         .pane-slide { animation: slidePane 8s cubic-bezier(0.22, 1, 0.36, 1) infinite; }
@@ -475,11 +472,10 @@ function buildWorkCards() {
     "work-vicarius.svg",
     workCard({
       file: "work-vicarius.svg",
-      cat: "SYSTEMS · OPEN SOURCE",
+      cat: "C++20 · OPEN SOURCE",
       title: "VICARIUS",
-      l1: "Native C++20 & SDL3 Windows background daemon",
-      l2: "mapping game controllers to cursor input, Game",
-      l3: "Mode, and an OSK with a manga-styled GUI.",
+      l1: "Windows background utility mapping gamepads to",
+      l2: "cursor input, Game Mode hotkeys, and an OSK.",
       tags: "C++20 · SDL3 · Windows",
       delay: "0.8s",
       extraCss: `
@@ -508,12 +504,11 @@ function buildWorkCards() {
     "work-kinesis.svg",
     workCard({
       file: "work-kinesis.svg",
-      cat: "NATIVE WINDOWS",
+      cat: "NATIVE · WINDOWS",
       title: "KINESIS",
-      l1: "PC game launcher featuring local directory",
-      l2: "indexing, SteamGridDB & Steam CDN cover",
-      l3: "pipelines, playtime tracking & JSON manifests.",
-      tags: "Native · SteamGridDB · JSON",
+      l1: "Local PC game launcher with directory indexing,",
+      l2: "SteamGridDB art sync, playtime & JSON manifests.",
+      tags: "Windows · SteamGridDB · JSON",
       delay: "1.6s",
       extraCss: `
         .grid-scan { animation: scanRow 5s cubic-bezier(0.22, 1, 0.36, 1) infinite; }
@@ -536,12 +531,11 @@ function buildWorkCards() {
     "work-neural.svg",
     workCard({
       file: "work-neural.svg",
-      cat: "FULL-STACK",
+      cat: "NEXT.JS 16 · LIVE",
       title: "NEURAL",
-      l1: "Collaborative research workspace combining",
-      l2: "neo-skeuomorphic motion, interactive task",
-      l3: "boards, and markdown lab notes.",
-      tags: "Next.js · React · Full-Stack",
+      l1: "R&D workspace combining Kanban review gates,",
+      l2: "wikilink lab notes, node graphs, and SSRF proxy.",
+      tags: "Next.js · React 19 · SQLite",
       delay: "2.4s",
       extraCss: `
         .edge-pulse { stroke-dasharray: 12 80; animation: edgeFlow 4.5s linear infinite; }
@@ -565,9 +559,8 @@ function buildWorkCards() {
       file: "work-klear.svg",
       cat: "HACKATHON · LIVE",
       title: "KLEAR",
-      l1: "Neo-brutalist roommate expense-tracking and",
-      l2: "UPI debt-simplification engine pitched at a",
-      l3: "university hackathon.",
+      l1: "Roommate expense tracker with automated UPI",
+      l2: "settlement splitting, pitched at a hackathon.",
       tags: "Next.js · Tailwind · UPI",
       delay: "3.2s",
       extraCss: `
@@ -590,9 +583,8 @@ function buildWorkCards() {
       file: "work-aurahive.svg",
       cat: "FULL-STACK · LIVE",
       title: "AURA HIVE STAY",
-      l1: "Paying Guest rental web platform engineered",
-      l2: "with separate role-based Warden/Owner and",
-      l3: "Tenant portals.",
+      l1: "PG rental management platform with separate",
+      l2: "role-based owner and tenant portals.",
       tags: "Full-Stack · RBAC · Vercel",
       delay: "4.0s",
       extraCss: `
@@ -611,36 +603,29 @@ function buildWorkCards() {
 }
 
 // ============================================================================
-// 4. STACK ARCHITECTURE (1200x210)
+// 4. STACK ARCHITECTURE (1200x150 — 2 Rows Only)
 // ============================================================================
 function buildStackArchitecture() {
   const rows = [
     {
       y: 34,
       idx: "01",
-      domain: "INTERFACE & 3D",
-      items: "React  ·  Next.js  ·  Tailwind CSS  ·  Three.js  ·  JavaScript  ·  HTML/CSS  ·  Figma",
+      domain: "SYSTEMS",
+      items: "C++20  ·  SDL3  ·  QML  ·  Quickshell  ·  Hyprland  ·  Fedora  ·  Kali Linux",
       delay: "0s",
     },
     {
       y: 94,
       idx: "02",
-      domain: "SYSTEMS & LINUX",
-      items: "C++  ·  SDL3  ·  QML  ·  Quickshell  ·  Hyprland (Wayland)  ·  Fedora  ·  Kali Linux",
+      domain: "WEB & UI",
+      items: "TypeScript  ·  JavaScript  ·  React  ·  Next.js  ·  Tailwind CSS  ·  Three.js  ·  Figma",
       delay: "1.5s",
-    },
-    {
-      y: 154,
-      idx: "03",
-      domain: "WORKFLOW & DEPLOY",
-      items: "Git  ·  GitHub  ·  Vercel  ·  VS Code  ·  Antigravity IDE",
-      delay: "3s",
     },
   ];
 
   const rowSvg = rows
     .map((r) => {
-      const domObj = textPath(displayFont, r.domain, 76, r.y + 24, 20, {
+      const domObj = renderFittedVectorText(displayFont, r.domain, 76, r.y + 24, 20, 178, {
         letterSpacing: 1.6,
         fill: "#F0F6FC",
       });
@@ -648,17 +633,17 @@ function buildStackArchitecture() {
   <g>
     <text x="36" y="${r.y + 22}" class="mono" font-size="11.5" fill="#F97316">${r.idx}</text>
     ${domObj.svg}
-    <path d="M 364 ${r.y + 18} H 436" stroke="#21262D" stroke-width="1" stroke-dasharray="4 4"/>
-    <path d="M 364 ${r.y + 18} H 436" stroke="#F97316" stroke-width="1" class="sig-march" style="animation-delay:${r.delay}"/>
-    <circle cx="364" cy="${r.y + 18}" r="2" fill="#30363D"/>
-    <circle cx="436" cy="${r.y + 18}" r="2" fill="#F97316"/>
-    <text x="460" y="${r.y + 22}" class="mono" font-size="12.5" fill="#7D8590">${escapeXml(r.items)}</text>
+    <path d="M 294 ${r.y + 18} H 374" stroke="#21262D" stroke-width="1" stroke-dasharray="4 4"/>
+    <path d="M 294 ${r.y + 18} H 374" stroke="#F97316" stroke-width="1" class="sig-march" style="animation-delay:${r.delay}"/>
+    <circle cx="294" cy="${r.y + 18}" r="2" fill="#30363D"/>
+    <circle cx="374" cy="${r.y + 18}" r="2" fill="#F97316"/>
+    <text x="398" y="${r.y + 22}" class="mono" font-size="12.5" fill="#7D8590">${escapeXml(r.items)}</text>
     <line x1="36" y1="${r.y + 46}" x2="1164" y2="${r.y + 46}" stroke="#21262D" stroke-width="1" shape-rendering="crispEdges"/>
   </g>`;
     })
     .join("");
 
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 210" width="100%" height="100%" role="img" aria-label="Technical Stack Schematic">
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 150" width="100%" height="100%" role="img" aria-label="Technical Stack Schematic">
   <defs>
     <style>
       .mono { font-family: ${MONO}; }
@@ -669,7 +654,7 @@ function buildStackArchitecture() {
       @keyframes march { 0% { stroke-dashoffset: 80; } 100% { stroke-dashoffset: 0; } }
     </style>
   </defs>
-  <rect width="1200" height="210" fill="#0D1117"/>
+  <rect width="1200" height="150" fill="#0D1117"/>
   <line x1="36" y1="20" x2="1164" y2="20" stroke="#21262D" stroke-width="1" shape-rendering="crispEdges"/>
   ${rowSvg}
 </svg>`;
@@ -758,4 +743,7 @@ function buildLinkTiles() {
   }
 }
 
+buildHero();
+buildWorkCards();
 buildStackArchitecture();
+buildLinkTiles();
