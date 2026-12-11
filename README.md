@@ -33,11 +33,9 @@
 
 <br />
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/pahulveer/pahulveer/output/github-contribution-grid-snake-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/pahulveer/pahulveer/output/github-contribution-grid-snake-dark.svg" />
-  <img src="https://raw.githubusercontent.com/pahulveer/pahulveer/output/github-contribution-grid-snake-dark.svg" alt="Contribution Graph" width="100%" />
-</picture>
+<p align="center">
+  <img src="https://raw.githubusercontent.com/pahulveer/pahulveer/output/mecha-commits.svg" alt="Contribution Telemetry Mecha" width="100%" />
+</p>
 
 <br />
 
