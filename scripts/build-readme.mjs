@@ -105,6 +105,15 @@ function textPath(font, text, x, y, fontSize, opts = {}) {
   };
 }
 
+function renderFittedVectorText(font, text, x, y, targetFontSize, maxWidth, opts = {}) {
+  const { letterSpacing = 0 } = opts;
+  const measured = measureText(font, text, targetFontSize, letterSpacing);
+  const scaleFactor = measured > maxWidth ? maxWidth / measured : 1;
+  const fittedSize = targetFontSize * scaleFactor;
+  const fittedSpacing = letterSpacing * scaleFactor;
+  return textPath(font, text, x, y, fittedSize, { ...opts, letterSpacing: fittedSpacing });
+}
+
 function writeSvg(name, content) {
   fs.writeFileSync(path.join(ASSETS_DIR, name), content.trim() + "\n", "utf8");
   console.log(`Generated assets/${name}`);
@@ -278,91 +287,98 @@ function buildHero() {
 }
 
 // ============================================================================
-// 2. ACHIEVEMENTS LEDGER (1200x185)
+// 2. ACHIEVEMENTS LEDGER (1200x205)
 // ============================================================================
 function buildAchievements() {
   const cols = [
     {
       x: 36,
       num: "01",
-      title: "CODE2CAREER AI HACKATHON",
+      tag: "AI HACKATHON",
+      title: "CODE2CAREER",
       l1: "Round 2 Qualifier & Certified Finalist",
-      l2: "(Coding Ninjas LPU x Macbease). Engineered",
-      l3: "and shipped Carbon Plus in a 2-person team.",
+      l2: "(Coding Ninjas LPU x Macbease). Built &",
+      l3: "shipped Carbon Plus in a 2-person team.",
       delay: "0s",
     },
     {
       x: 428,
       num: "02",
-      title: "HACKATHON PITCH & SHIPPING",
+      tag: "LIVE SHIPPING",
+      title: "KLEAR & VERCEL",
       l1: "Pitched Klear (UPI debt-simplification",
-      l2: "engine) and deployed 4+ full-stack web",
-      l3: "applications to production on Vercel.",
+      l2: "engine) at a university hackathon & shipped",
+      l3: "4+ live web apps on Vercel.",
       delay: "1.2s",
     },
     {
       x: 820,
       num: "03",
-      title: "SYSTEMS & DESKTOP",
+      tag: "SYSTEMS & OS",
+      title: "SYSTEMS & OS",
       l1: "Published open-source C++20/SDL3 Windows",
-      l2: "input daemon (Vicarius) and architected a",
-      l3: "custom Hyprland/QML desktop (Paradox OS).",
+      l2: "daemon (Vicarius) & architected a custom",
+      l3: "Hyprland/QML desktop (Paradox OS).",
       delay: "2.4s",
     },
   ];
 
+  const clips = cols
+    .map((c, idx) => `<clipPath id="ach-col-${idx}"><rect x="${c.x}" y="18" width="340" height="168"/></clipPath>`)
+    .join("\n    ");
+
   const colSvg = cols
-    .map((c) => {
-      const numObj = textPath(displayFont, c.num, c.x, 52, 20, { letterSpacing: 1.5, fill: "#F97316" });
-      const titleObj = textPath(displayFont, c.title, c.x + 34, 52, 18, {
+    .map((c, idx) => {
+      const titleObj = renderFittedVectorText(displayFont, c.title, c.x, 74, 22, 310, {
         letterSpacing: 1.4,
         fill: "#F0F6FC",
       });
       return `
-  <g>
-    <line x1="${c.x}" y1="18" x2="${c.x + 344}" y2="18" stroke="#21262D" stroke-width="1" shape-rendering="crispEdges"/>
-    <line x1="${c.x}" y1="18" x2="${c.x + 344}" y2="18" stroke="#F97316" stroke-width="1" class="top-draw" style="animation-delay:${c.delay}" shape-rendering="crispEdges"/>
-    ${numObj.svg}
+  <g clip-path="url(#ach-col-${idx})">
+    <line x1="${c.x}" y1="18" x2="${c.x + 340}" y2="18" stroke="#21262D" stroke-width="1" shape-rendering="crispEdges"/>
+    <line x1="${c.x}" y1="18" x2="${c.x + 340}" y2="18" stroke="#F97316" stroke-width="1" class="top-draw" style="animation-delay:${c.delay}" shape-rendering="crispEdges"/>
+    <text x="${c.x}" y="42" class="mono" font-size="10" letter-spacing="1.4" fill="#7D8590"><tspan fill="#F97316">${c.num}</tspan> · ${escapeXml(c.tag)}</text>
     ${titleObj.svg}
-    <text x="${c.x}" y="86" class="mono" font-size="12" fill="#7D8590">${escapeXml(c.l1)}</text>
-    <text x="${c.x}" y="106" class="mono" font-size="12" fill="#7D8590">${escapeXml(c.l2)}</text>
-    <text x="${c.x}" y="126" class="mono" font-size="12" fill="#7D8590">${escapeXml(c.l3)}</text>
+    <text x="${c.x}" y="112" class="mono" font-size="12" fill="#7D8590">${escapeXml(c.l1)}</text>
+    <text x="${c.x}" y="132" class="mono" font-size="12" fill="#7D8590">${escapeXml(c.l2)}</text>
+    <text x="${c.x}" y="152" class="mono" font-size="12" fill="#7D8590">${escapeXml(c.l3)}</text>
   </g>`;
     })
     .join("");
 
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 185" width="100%" height="100%" role="img" aria-label="Editorial CS Milestones Index">
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 205" width="100%" height="100%" role="img" aria-label="Editorial CS Milestones Index">
   <defs>
     <style>
       .mono { font-family: ${MONO}; }
       .top-draw {
-        stroke-dasharray: 344;
-        stroke-dashoffset: 344;
+        stroke-dasharray: 340;
+        stroke-dashoffset: 340;
         animation: seqDraw 9s cubic-bezier(0.22, 1, 0.36, 1) infinite;
       }
       .dot-breath { animation: breath 3.6s ease-in-out infinite; }
       @keyframes seqDraw {
-        0% { stroke-dashoffset: 344; opacity: 0.9; }
+        0% { stroke-dashoffset: 340; opacity: 0.9; }
         25% { stroke-dashoffset: 0; opacity: 0.9; }
         70% { stroke-dashoffset: 0; opacity: 0.25; }
         100% { stroke-dashoffset: 0; opacity: 0; }
       }
       @keyframes breath { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
     </style>
+    ${clips}
   </defs>
 
-  <rect width="1200" height="185" fill="#0D1117"/>
+  <rect width="1200" height="205" fill="#0D1117"/>
 
   <!-- Vertical 1px Hairline Separators -->
-  <line x1="404" y1="18" x2="404" y2="156" stroke="#21262D" stroke-width="1" shape-rendering="crispEdges"/>
-  <line x1="796" y1="18" x2="796" y2="156" stroke="#21262D" stroke-width="1" shape-rendering="crispEdges"/>
+  <line x1="402" y1="18" x2="402" y2="178" stroke="#21262D" stroke-width="1" shape-rendering="crispEdges"/>
+  <line x1="794" y1="18" x2="794" y2="178" stroke="#21262D" stroke-width="1" shape-rendering="crispEdges"/>
 
   <!-- Single Slow-Breathing Indicator Dot -->
-  <circle cx="1160" cy="44" r="2.8" fill="#F97316" class="dot-breath"/>
+  <circle cx="1156" cy="40" r="2.8" fill="#F97316" class="dot-breath"/>
 
   ${colSvg}
 
-  <line x1="36" y1="166" x2="1164" y2="166" stroke="#21262D" stroke-width="1" shape-rendering="crispEdges"/>
+  <line x1="36" y1="188" x2="1160" y2="188" stroke="#21262D" stroke-width="1" shape-rendering="crispEdges"/>
 </svg>`;
   writeSvg("achievements.svg", svg);
 }
@@ -660,7 +676,87 @@ function buildStackArchitecture() {
   writeSvg("stack-architecture.svg", svg);
 }
 
-buildHero();
+// ============================================================================
+// 5. CLICKABLE ARCHITECTURAL LINK TILES (4 x 285x64)
+// ============================================================================
+function buildLinkTiles() {
+  const tiles = [
+    {
+      file: "link-portfolio.svg",
+      label: "PORTFOLIO",
+      sub: "the digital architect",
+      delay: "0s",
+      icon: `
+        <circle cx="32" cy="32" r="7.5" fill="none" stroke="#F0F6FC" stroke-width="1"/>
+        <ellipse cx="32" cy="32" rx="3.5" ry="7.5" fill="none" stroke="#7D8590" stroke-width="1"/>
+        <line x1="24.5" y1="32" x2="39.5" y2="32" stroke="#7D8590" stroke-width="1"/>
+      `,
+    },
+    {
+      file: "link-github.svg",
+      label: "GITHUB",
+      sub: "@pahulveer",
+      delay: "0.8s",
+      icon: `
+        <path d="M32 24.5a7.5 7.5 0 0 0-2.37 14.61c.38.07.52-.16.52-.36v-1.28c-2.1.46-2.54-.9-2.54-.9-.34-.87-.84-1.1-.84-1.1-.69-.47.05-.46.05-.46.76.05 1.16.78 1.16.78.68 1.16 1.78.82 2.21.63.07-.49.26-.82.48-1.01-1.68-.19-3.44-.84-3.44-3.73 0-.82.3-1.5.78-2.03-.08-.19-.34-.96.07-2 0 0 .64-.2 2.08.77a7.2 7.2 0 0 1 3.78 0c1.44-.97 2.08-.77 2.08-.77.41 1.04.15 1.81.07 2 .49.53.78 1.21.78 2.03 0 2.9-1.77 3.54-3.45 3.72.27.23.51.69.51 1.4v2.07c0 .2.14.43.52.36A7.5 7.5 0 0 0 32 24.5Z" fill="none" stroke="#F0F6FC" stroke-width="1"/>
+      `,
+    },
+    {
+      file: "link-instagram.svg",
+      label: "INSTAGRAM",
+      sub: "@creberus.dev",
+      delay: "1.6s",
+      icon: `
+        <rect x="25" y="25" width="14" height="14" rx="3.2" fill="none" stroke="#F0F6FC" stroke-width="1"/>
+        <circle cx="32" cy="32" r="3.2" fill="none" stroke="#F0F6FC" stroke-width="1"/>
+        <circle cx="36" cy="28" r="0.8" fill="#F97316"/>
+      `,
+    },
+    {
+      file: "link-linkedin.svg",
+      label: "LINKEDIN",
+      sub: "pahulveer singh",
+      delay: "2.4s",
+      icon: `
+        <rect x="25" y="25" width="14" height="14" rx="2" fill="none" stroke="#7D8590" stroke-width="1"/>
+        <circle cx="28.5" cy="29" r="0.9" fill="#F0F6FC"/>
+        <line x1="28.5" y1="31.5" x2="28.5" y2="36" stroke="#F0F6FC" stroke-width="1.2"/>
+        <path d="M31.5 36v-4.5m0 1.4c0-1 .8-1.4 1.8-1.4 1.1 0 1.7.7 1.7 1.8V36" fill="none" stroke="#F0F6FC" stroke-width="1.2"/>
+      `,
+    },
+  ];
+
+  for (const t of tiles) {
+    const labelObj = renderFittedVectorText(displayFont, t.label, 60, 31, 15, 175, {
+      letterSpacing: 1.5,
+      fill: "#F0F6FC",
+    });
+
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 285 64" width="100%" height="100%" role="img" aria-label="${escapeXml(t.label)} — ${escapeXml(t.sub)}">
+  <defs>
+    <style>
+      .mono { font-family: ${MONO}; }
+      .arrow-nudge { animation: nudge 4s ease-in-out ${t.delay} infinite; }
+      @keyframes nudge {
+        0%, 100% { transform: translate(0px, 0px); opacity: 0.75; }
+        50% { transform: translate(1px, -1px); opacity: 1; }
+      }
+    </style>
+  </defs>
+  <rect x="0.5" y="0.5" width="284" height="63" rx="4" fill="#11161D" stroke="#21262D" stroke-width="1"/>
+  <line x1="16" y1="0.5" x2="34" y2="0.5" stroke="#F97316" stroke-width="1.2"/>
+  <rect x="16" y="16" width="32" height="32" rx="2" fill="#0D1117" stroke="#21262D" stroke-width="1"/>
+  ${t.icon}
+  ${labelObj.svg}
+  <text x="60" y="47" class="mono" font-size="10" letter-spacing="0.6" fill="#7D8590">${escapeXml(t.sub)}</text>
+  <g class="arrow-nudge" fill="none" stroke="#F97316" stroke-width="1.2" stroke-linecap="square">
+    <path d="M 260 15 H 268 V 23"/>
+    <line x1="259" y1="24" x2="268" y2="15"/>
+  </g>
+</svg>`;
+    writeSvg(t.file, svg);
+  }
+}
+
 buildAchievements();
-buildWorkCards();
-buildStackArchitecture();
+buildLinkTiles();

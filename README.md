@@ -3,13 +3,10 @@
 <img src="./assets/hero.svg" alt="Pahulveer Singh — CREBERUS" width="100%" />
 
 <p align="center">
-  <a href="https://portfolio-liard-phi-jr01hqnn68.vercel.app">Portfolio</a>
-  &nbsp;·&nbsp;
-  <a href="https://github.com/pahulveer">GitHub</a>
-  &nbsp;·&nbsp;
-  <a href="https://instagram.com/creberus.dev">Instagram (@creberus.dev)</a>
-  &nbsp;·&nbsp;
-  <a href="https://linkedin.com/in/pahulveer">LinkedIn</a>
+  <a href="https://portfolio-liard-phi-jr01hqnn68.vercel.app"><img src="./assets/link-portfolio.svg" width="24.2%" alt="Portfolio" /></a>
+  <a href="https://github.com/pahulveer"><img src="./assets/link-github.svg" width="24.2%" alt="GitHub" /></a>
+  <a href="https://instagram.com/creberus.dev"><img src="./assets/link-instagram.svg" width="24.2%" alt="Instagram" /></a>
+  <a href="https://linkedin.com/in/pahulveer"><img src="./assets/link-linkedin.svg" width="24.2%" alt="LinkedIn" /></a>
 </p>
 
 <br />
