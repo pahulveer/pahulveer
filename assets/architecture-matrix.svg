@@ -1,0 +1,217 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 280" width="100%" height="100%" role="img" aria-label="Architecture Matrix — Systems &amp; Linux, Full-Stack &amp; UI/UX, Hardware &amp; IoT">
+  <defs>
+    <style>
+      .mono {
+        font-family: 'JetBrains Mono', 'Fira Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
+      }
+      .panel-bg {
+        fill: #0D1117;
+        stroke: #1E293B;
+        stroke-width: 1.2;
+      }
+      .p-index {
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 2px;
+        fill: #FF2E63;
+      }
+      .p-title {
+        font-size: 15px;
+        font-weight: 800;
+        letter-spacing: 1.8px;
+        fill: #F8FAFC;
+      }
+      .p-sub {
+        font-size: 10px;
+        font-weight: 600;
+        letter-spacing: 1.5px;
+        fill: #00F0FF;
+      }
+      .p-item {
+        font-size: 11.5px;
+        font-weight: 500;
+        fill: #CBD5E1;
+      }
+      .p-tag {
+        font-size: 9.5px;
+        font-weight: 700;
+        letter-spacing: 1.2px;
+        fill: #94A3B8;
+      }
+      .cursor-blink {
+        animation: blinkStep 1.1s steps(1, end) infinite;
+      }
+      .cube-spin {
+        transform-origin: 734px 58px;
+        animation: spinSlow 14s linear infinite;
+      }
+      .gear-spin {
+        transform-origin: 1130px 58px;
+        animation: spinSlow 12s linear infinite;
+      }
+      .node-pulse {
+        animation: pulseOp 2.4s ease-in-out infinite;
+      }
+      .node-pulse-delay {
+        animation: pulseOp 2.4s ease-in-out 1.2s infinite;
+      }
+      .wave-flow {
+        stroke-dasharray: 120;
+        animation: waveDash 4s linear infinite;
+      }
+      @keyframes blinkStep {
+        0%, 49% { opacity: 1; }
+        50%, 100% { opacity: 0; }
+      }
+      @keyframes spinSlow {
+        0% { transform: rotate(0deg); }
+        100% { transform: rotate(360deg); }
+      }
+      @keyframes pulseOp {
+        0%, 100% { opacity: 0.35; }
+        50% { opacity: 1; }
+      }
+      @keyframes waveDash {
+        0% { stroke-dashoffset: 240; }
+        100% { stroke-dashoffset: 0; }
+      }
+    </style>
+  </defs>
+
+  <!-- Base Outer Container -->
+  <rect width="1200" height="280" rx="8" fill="#07090E"/>
+
+  <!-- ==================== PANEL 1: SYSTEMS & LINUX ==================== -->
+  <g>
+    <rect x="16" y="16" width="376" height="248" rx="4" class="panel-bg"/>
+    <!-- Top Accent Bar & Corner Notch -->
+    <path d="M 16 28 L 16 16 L 392 16 L 392 28" fill="none" stroke="#00F0FF" stroke-opacity="0.4" stroke-width="1.2"/>
+    <rect x="16" y="16" width="52" height="3" fill="#00F0FF"/>
+
+    <!-- Header -->
+    <text x="34" y="42" class="mono p-index">PILLAR // 01</text>
+    <text x="34" y="64" class="mono p-title">SYSTEMS &amp; LINUX</text>
+    <line x1="34" y1="80" x2="374" y2="80" stroke="#1E293B" stroke-width="1"/>
+
+    <!-- Ambient Icon: Mini Terminal + Blinking Cursor -->
+    <g>
+      <rect x="314" y="34" width="60" height="38" rx="2" fill="#07090E" stroke="#1E293B" stroke-width="1.2"/>
+      <line x1="314" y1="44" x2="374" y2="44" stroke="#1E293B" stroke-width="1"/>
+      <circle cx="321" cy="39" r="1.5" fill="#FF2E63"/>
+      <circle cx="327" cy="39" r="1.5" fill="#00F0FF"/>
+      <text x="320" y="59" class="mono" font-size="10" fill="#00F0FF">&gt;_</text>
+      <rect x="336" y="51" width="6" height="10" fill="#00F0FF" class="cursor-blink"/>
+    </g>
+
+    <!-- Stack Rows -->
+    <g>
+      <rect x="34" y="96" width="6" height="6" fill="#00F0FF" class="node-pulse"/>
+      <text x="50" y="103" class="mono p-item">Paradox OS (Hyprland + Quickshell)</text>
+
+      <rect x="34" y="128" width="6" height="6" fill="#FF2E63" class="node-pulse-delay"/>
+      <text x="50" y="135" class="mono p-item">C++ / SDL3 Native Utilities</text>
+
+      <rect x="34" y="160" width="6" height="6" fill="#00F0FF" class="node-pulse"/>
+      <text x="50" y="167" class="mono p-item">Fedora &amp; Kali Linux Environments</text>
+
+      <rect x="34" y="192" width="6" height="6" fill="#FF2E63" class="node-pulse-delay"/>
+      <text x="50" y="199" class="mono p-item">QML / JS / Wayland Compositing</text>
+    </g>
+
+    <!-- Footer Pill -->
+    <rect x="34" y="222" width="340" height="24" rx="2" fill="#07090E" stroke="#1E293B" stroke-width="1"/>
+    <text x="46" y="238" class="mono p-tag">KERN.MODE: <tspan fill="#00F0FF">LOW-LEVEL &amp; WM</tspan></text>
+  </g>
+
+  <!-- ==================== PANEL 2: FULL-STACK & UI/UX ==================== -->
+  <g>
+    <rect x="412" y="16" width="376" height="248" rx="4" class="panel-bg"/>
+    <path d="M 412 28 L 412 16 L 788 16 L 788 28" fill="none" stroke="#FF2E63" stroke-opacity="0.4" stroke-width="1.2"/>
+    <rect x="412" y="16" width="52" height="3" fill="#FF2E63"/>
+
+    <!-- Header -->
+    <text x="430" y="42" class="mono p-index">PILLAR // 02</text>
+    <text x="430" y="64" class="mono p-title">FULL-STACK &amp; UI/UX</text>
+    <line x1="430" y1="80" x2="770" y2="80" stroke="#1E293B" stroke-width="1"/>
+
+    <!-- Ambient Icon: Rotating Wireframe Cube / Hexagon -->
+    <g>
+      <circle cx="734" cy="58" r="22" fill="#07090E" stroke="#1E293B" stroke-width="1"/>
+      <g class="cube-spin" fill="none" stroke-width="1.2">
+        <polygon points="734,40 750,49 750,67 734,76 718,67 718,49" stroke="#00F0FF"/>
+        <line x1="734" y1="40" x2="734" y2="58" stroke="#FF2E63"/>
+        <line x1="750" y1="67" x2="734" y2="58" stroke="#FF2E63"/>
+        <line x1="718" y1="67" x2="734" y2="58" stroke="#FF2E63"/>
+      </g>
+    </g>
+
+    <!-- Stack Rows with Pulsing Node Line -->
+    <g>
+      <line x1="433" y1="100" x2="433" y2="196" stroke="#1E293B" stroke-width="1.2"/>
+      <circle cx="433" cy="99" r="3.5" fill="#00F0FF" class="node-pulse"/>
+      <text x="448" y="103" class="mono p-item">Next.js &amp; React Architecture</text>
+
+      <circle cx="433" cy="131" r="3.5" fill="#FF2E63" class="node-pulse-delay"/>
+      <text x="448" y="135" class="mono p-item">Tailwind CSS &amp; Three.js WebGL</text>
+
+      <circle cx="433" cy="163" r="3.5" fill="#00F0FF" class="node-pulse"/>
+      <text x="448" y="167" class="mono p-item">Figma Design Systems &amp; Manga HUD</text>
+
+      <circle cx="433" cy="195" r="3.5" fill="#FF2E63" class="node-pulse-delay"/>
+      <text x="448" y="199" class="mono p-item">Vercel Edge &amp; Full-Stack Portals</text>
+    </g>
+
+    <!-- Footer Pill -->
+    <rect x="430" y="222" width="340" height="24" rx="2" fill="#07090E" stroke="#1E293B" stroke-width="1"/>
+    <text x="442" y="238" class="mono p-tag">UI.ENGINE: <tspan fill="#FF2E63">NEO-BRUTALIST</tspan></text>
+  </g>
+
+  <!-- ==================== PANEL 3: HARDWARE & IOT ==================== -->
+  <g>
+    <rect x="808" y="16" width="376" height="248" rx="4" class="panel-bg"/>
+    <path d="M 808 28 L 808 16 L 1184 16 L 1184 28" fill="none" stroke="#00F0FF" stroke-opacity="0.4" stroke-width="1.2"/>
+    <rect x="808" y="16" width="52" height="3" fill="#00F0FF"/>
+
+    <!-- Header -->
+    <text x="826" y="42" class="mono p-index">PILLAR // 03</text>
+    <text x="826" y="64" class="mono p-title">HARDWARE &amp; IOT</text>
+    <line x1="826" y1="80" x2="1166" y2="80" stroke="#1E293B" stroke-width="1"/>
+
+    <!-- Ambient Icon: Rotating Wireframe Gear -->
+    <g>
+      <circle cx="1130" cy="58" r="22" fill="#07090E" stroke="#1E293B" stroke-width="1"/>
+      <g class="gear-spin" fill="none" stroke="#00F0FF" stroke-width="1.4">
+        <circle cx="1130" cy="58" r="10"/>
+        <circle cx="1130" cy="58" r="4" stroke="#FF2E63"/>
+        <line x1="1130" y1="42" x2="1130" y2="46"/>
+        <line x1="1130" y1="70" x2="1130" y2="74"/>
+        <line x1="1114" y1="58" x2="1118" y2="58"/>
+        <line x1="1142" y1="58" x2="1146" y2="58"/>
+        <line x1="1119" y1="47" x2="1122" y2="50"/>
+        <line x1="1138" y1="66" x2="1141" y2="69"/>
+        <line x1="1141" y1="47" x2="1138" y2="50"/>
+        <line x1="1122" y1="66" x2="1119" y2="69"/>
+      </g>
+    </g>
+
+    <!-- Stack Rows -->
+    <g>
+      <rect x="826" y="96" width="6" height="6" fill="#00F0FF" class="node-pulse"/>
+      <text x="842" y="103" class="mono p-item">ESP32 &amp; Arduino Microcontrollers</text>
+
+      <rect x="826" y="128" width="6" height="6" fill="#FF2E63" class="node-pulse-delay"/>
+      <text x="842" y="135" class="mono p-item">SSD1306 OLED Embedded Telemetry</text>
+
+      <rect x="826" y="160" width="6" height="6" fill="#00F0FF" class="node-pulse"/>
+      <text x="842" y="167" class="mono p-item">Thermal, Current Sensors &amp; Servos</text>
+
+      <rect x="826" y="192" width="6" height="6" fill="#FF2E63" class="node-pulse-delay"/>
+      <text x="842" y="199" class="mono p-item">Relay Cut-Off &amp; Safety Automation</text>
+    </g>
+
+    <!-- Telemetry Waveform Footer Pill -->
+    <rect x="826" y="222" width="340" height="24" rx="2" fill="#07090E" stroke="#1E293B" stroke-width="1"/>
+    <text x="838" y="238" class="mono p-tag">TELEMETRY:</text>
+    <polyline points="932,234 950,234 958,226 966,242 974,230 982,234 1152,234" fill="none" stroke="#00F0FF" stroke-width="1.3" class="wave-flow"/>
+  </g>
+</svg>
