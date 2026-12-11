@@ -27,7 +27,7 @@
 <br />
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/pahulveer/pahulveer/output/mecha-commits.svg" alt="Contribution Telemetry Mecha" width="100%" />
+  <img src="https://raw.githubusercontent.com/pahulveer/pahulveer/output/mecha-commits.svg?v=5" alt="Contribution Telemetry Mecha" width="100%" />
 </p>
 
 </div>
