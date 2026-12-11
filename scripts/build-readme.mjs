@@ -648,11 +648,11 @@ function buildStackArchitecture() {
   <g>
     <text x="36" y="${r.y + 22}" class="mono" font-size="11.5" fill="#F97316">${r.idx}</text>
     ${domObj.svg}
-    <path d="M 332 ${r.y + 18} H 412" stroke="#21262D" stroke-width="1" stroke-dasharray="4 4"/>
-    <path d="M 332 ${r.y + 18} H 412" stroke="#F97316" stroke-width="1" class="sig-march" style="animation-delay:${r.delay}"/>
-    <circle cx="332" cy="${r.y + 18}" r="2" fill="#30363D"/>
-    <circle cx="412" cy="${r.y + 18}" r="2" fill="#F97316"/>
-    <text x="436" y="${r.y + 22}" class="mono" font-size="12.5" fill="#7D8590">${escapeXml(r.items)}</text>
+    <path d="M 364 ${r.y + 18} H 436" stroke="#21262D" stroke-width="1" stroke-dasharray="4 4"/>
+    <path d="M 364 ${r.y + 18} H 436" stroke="#F97316" stroke-width="1" class="sig-march" style="animation-delay:${r.delay}"/>
+    <circle cx="364" cy="${r.y + 18}" r="2" fill="#30363D"/>
+    <circle cx="436" cy="${r.y + 18}" r="2" fill="#F97316"/>
+    <text x="460" y="${r.y + 22}" class="mono" font-size="12.5" fill="#7D8590">${escapeXml(r.items)}</text>
     <line x1="36" y1="${r.y + 46}" x2="1164" y2="${r.y + 46}" stroke="#21262D" stroke-width="1" shape-rendering="crispEdges"/>
   </g>`;
     })
@@ -758,5 +758,4 @@ function buildLinkTiles() {
   }
 }
 
-buildAchievements();
-buildLinkTiles();
+buildStackArchitecture();
