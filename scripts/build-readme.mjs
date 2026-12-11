@@ -499,29 +499,29 @@ function buildWorkCards() {
     })
   );
 
-  // 3. KINESIS — Scanning grid sweep
+  // 3. ECOLYSE — Minimal 1px bar/axis telemetry icon with active #F97316 data point
   writeSvg(
-    "work-kinesis.svg",
+    "work-ecolyse.svg",
     workCard({
-      file: "work-kinesis.svg",
-      cat: "NATIVE · WINDOWS",
-      title: "KINESIS",
-      l1: "Local PC game launcher with directory indexing,",
-      l2: "SteamGridDB art sync, playtime & JSON manifests.",
-      tags: "Windows · SteamGridDB · JSON",
+      file: "work-ecolyse.svg",
+      cat: "ANALYTICS · LIVE",
+      title: "ECOLYSE",
+      l1: "Interactive carbon footprint modeling and",
+      l2: "emissions breakdown web app deployed on Vercel.",
+      tags: "Next.js · React · Vercel",
       delay: "1.6s",
       extraCss: `
-        .grid-scan { animation: scanRow 5s cubic-bezier(0.22, 1, 0.36, 1) infinite; }
-        @keyframes scanRow { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(36px); } }
+        .eco-pt { animation: ecoPulse 4s ease-in-out infinite; }
+        @keyframes ecoPulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
       `,
       schematic: `
-        <rect x="496" y="24" width="16" height="20" rx="1" fill="none" stroke="#30363D" stroke-width="1"/>
-        <rect x="516" y="24" width="16" height="20" rx="1" fill="none" stroke="#30363D" stroke-width="1"/>
-        <rect x="536" y="24" width="16" height="20" rx="1" fill="none" stroke="#30363D" stroke-width="1"/>
-        <rect x="496" y="48" width="16" height="20" rx="1" fill="none" stroke="#30363D" stroke-width="1"/>
-        <rect x="516" y="48" width="16" height="20" rx="1" fill="none" stroke="#30363D" stroke-width="1"/>
-        <rect x="536" y="48" width="16" height="20" rx="1" fill="none" stroke="#30363D" stroke-width="1"/>
-        <line x1="494" y1="28" x2="554" y2="28" stroke="#F97316" stroke-width="1" class="grid-scan"/>
+        <line x1="496" y1="70" x2="556" y2="70" stroke="#21262D" stroke-width="1"/>
+        <line x1="496" y1="24" x2="496" y2="70" stroke="#21262D" stroke-width="1"/>
+        <rect x="504" y="48" width="8" height="22" fill="none" stroke="#30363D" stroke-width="1"/>
+        <rect x="518" y="38" width="8" height="32" fill="none" stroke="#30363D" stroke-width="1"/>
+        <rect x="532" y="28" width="8" height="42" fill="none" stroke="#7D8590" stroke-width="1"/>
+        <rect x="546" y="44" width="8" height="26" fill="none" stroke="#30363D" stroke-width="1"/>
+        <circle cx="536" cy="24" r="2.2" fill="#F97316" class="eco-pt"/>
       `,
     })
   );

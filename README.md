@@ -14,7 +14,7 @@
 <a href="https://github.com/pahulveer/Paradox-OS"><img src="./assets/work-paradox.svg" alt="Paradox OS" width="49.2%" /></a>
 <a href="https://github.com/pahulveer/Vicarius"><img src="./assets/work-vicarius.svg" alt="Vicarius" width="49.2%" /></a>
 <br />
-<a href="https://github.com/pahulveer?tab=repositories"><img src="./assets/work-kinesis.svg" alt="Kinesis" width="49.2%" /></a>
+<a href="https://ecolyse.vercel.app"><img src="./assets/work-ecolyse.svg" alt="Ecolyse" width="49.2%" /></a>
 <a href="https://neural-dun.vercel.app"><img src="./assets/work-neural.svg" alt="Neural" width="49.2%" /></a>
 <br />
 <a href="https://klear-zeta.vercel.app"><img src="./assets/work-klear.svg" alt="Klear" width="49.2%" /></a>
