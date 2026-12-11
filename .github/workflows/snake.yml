@@ -17,12 +17,12 @@ jobs:
     timeout-minutes: 10
 
     steps:
-      - name: Generate dark blueprint snake SVG
+      - name: Generate monochrome graphite & signal orange snake SVG
         uses: Platane/snk@v3
         with:
           github_user_name: ${{ github.repository_owner }}
           outputs: |
-            dist/github-contribution-grid-snake-dark.svg?palette=github-dark&color_snake=#FF2A5F&color_dots=#0E131D,#083344,#0E7490,#06B6D4,#00F0FF
+            dist/github-contribution-grid-snake-dark.svg?palette=github-dark&color_snake=#FF5500&color_dots=#161B22,#21262D,#30363D,#484F58,#8B949E
 
       - name: Deploy SVG to output branch
         uses: crazy-max/ghaction-github-pages@v4
