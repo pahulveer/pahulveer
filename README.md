@@ -1,9 +1,9 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/hero-blueprint.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="./assets/hero-blueprint.svg" />
-  <img src="./assets/hero-blueprint.svg" alt="Pahulveer Singh — CREBERUS" width="100%" />
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/hero-minimal.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="./assets/hero-minimal.svg" />
+  <img src="./assets/hero-minimal.svg" alt="Pahulveer Singh — CREBERUS" width="100%" />
 </picture>
 
 <p align="center">
@@ -17,9 +17,9 @@
 </p>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/divider-pulse.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="./assets/divider-pulse.svg" />
-  <img src="./assets/divider-pulse.svg" alt="" width="100%" />
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/divider-minimal.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="./assets/divider-minimal.svg" />
+  <img src="./assets/divider-minimal.svg" alt="" width="100%" />
 </picture>
 
 </div>
@@ -31,9 +31,9 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/architecture-matrix.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="./assets/architecture-matrix.svg" />
-  <img src="./assets/architecture-matrix.svg" alt="Systems &amp; Linux, Full-Stack &amp; UI/UX, Hardware &amp; IoT" width="100%" />
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/matrix-minimal.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="./assets/matrix-minimal.svg" />
+  <img src="./assets/matrix-minimal.svg" alt="Systems &amp; Linux, Full-Stack &amp; UI/UX, Hardware &amp; IoT" width="100%" />
 </picture>
 
 </div>
@@ -142,9 +142,9 @@
 <br /><br />
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/divider-pulse.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="./assets/divider-pulse.svg" />
-  <img src="./assets/divider-pulse.svg" alt="" width="100%" />
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/divider-minimal.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="./assets/divider-minimal.svg" />
+  <img src="./assets/divider-minimal.svg" alt="" width="100%" />
 </picture>
 
 <sub><code>PAHULVEER SINGH · CREBERUS (@creberus.dev)</code></sub>
