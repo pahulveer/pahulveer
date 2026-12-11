@@ -209,20 +209,23 @@ function monotonicStops(stops) {
   return out.join("");
 }
 
+const LOOP_SEC = 22;
+const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+
 function buildCellCss(idx, tFire, col, origColor) {
-  const restorePct = 87.5 + (col / 52) * 9.5;
+  const restorePct = 82.5 + (col / 52) * 12.5; // Sweeps 82.5% -> 95.0%, finishes flash by 96.5%
   const stops = [
     [0, `opacity:1;fill:${origColor}`],
     [tFire, `opacity:1;fill:${origColor}`],
     [tFire + 0.08, `opacity:1;fill:#F0F6FC`],
     [tFire + 0.22, `opacity:1;fill:#F97316`],
-    [tFire + 0.52, `opacity:0.16;fill:#161B22`],
+    [tFire + 0.48, `opacity:0.16;fill:#161B22`],
     [restorePct - 0.05, `opacity:0.16;fill:#161B22`],
     [restorePct, `opacity:1;fill:#F97316`],
     [restorePct + 0.45, `opacity:1;fill:${origColor}`],
     [100, `opacity:1;fill:${origColor}`],
   ];
-  return `@keyframes cl${idx}{${monotonicStops(stops)}}\n.cl${idx}{animation:cl${idx} 30s linear infinite}`;
+  return `@keyframes cl${idx}{${monotonicStops(stops)}}\n.cl${idx}{animation:cl${idx} ${LOOP_SEC}s linear infinite}`;
 }
 
 const cellTargetMap = new Map();
@@ -233,8 +236,8 @@ let shotIdx = 0;
 // ----------------------------------------------------------------------------
 // 4. ACT 1: Rail-Mecha Primary Sweep (0% -> 43.5%) & Stationary Carrier Windows
 // ----------------------------------------------------------------------------
-const M_START = 2.0;
-const M_END = 43.0;
+const M_START = 1.8;
+const M_END = 44.5;
 const mStep = (M_END - M_START) / Math.max(1, mechaTargets.length);
 
 const mechaStops = [
@@ -247,10 +250,10 @@ const sledStops = [[0, "transform:translateY(0px)"]];
 const thrusterStops = [[0, "opacity:0.9;transform:scaleX(1.2)"]];
 const hatchStops = [
   [0, "transform:translateX(0px)"],
-  [45.0, "transform:translateX(0px)"],
-  [46.2, "transform:translateX(-8px)"],
-  [85.5, "transform:translateX(-8px)"],
-  [86.5, "transform:translateX(0px)"],
+  [45.2, "transform:translateX(0px)"],
+  [46.1, "transform:translateX(-8px)"],
+  [79.2, "transform:translateX(-8px)"],
+  [80.2, "transform:translateX(0px)"],
   [100, "transform:translateX(0px)"],
 ];
 
@@ -316,11 +319,11 @@ mechaTargets.forEach((t, i) => {
     `@keyframes mw${id}{${monotonicStops([[0, "opacity:0;transform:scale(0.3)"], [tFire - 0.03, "opacity:0;transform:scale(0.3)"], [tFire + 0.06, "opacity:1;transform:scale(1)"], [tFire + 0.36, "opacity:0;transform:scale(1.8)"], [100, "opacity:0"]])}}`,
     `@keyframes sp${id}{${monotonicStops([[0, "opacity:0;transform:scale(0.3)"], [tFire, "opacity:0;transform:scale(0.3)"], [tFire + 0.12, "opacity:1;transform:scale(1)"], [tFire + 0.65, "opacity:0;transform:scale(1.6)"], [100, "opacity:0"]])}}`,
     buildCellCss(id, tFire, t.w, t.color),
-    `.ls${id}{animation:ls${id} 30s linear infinite}`,
-    `.rk${id}{transform-origin:${t.cx}px ${t.cy}px;animation:rk${id} 30s linear infinite}`,
-    `.bm${id}{stroke-dasharray:${bl};animation:bm${id} 30s linear infinite}`,
-    `.mw${id}{transform-origin:${mx}px ${my}px;animation:mw${id} 30s linear infinite}`,
-    `.sp${id}{transform-origin:${t.cx}px ${t.cy}px;animation:sp${id} 30s linear infinite}`
+    `.ls${id}{animation:ls${id} ${LOOP_SEC}s linear infinite}`,
+    `.rk${id}{transform-origin:${t.cx}px ${t.cy}px;animation:rk${id} ${LOOP_SEC}s linear infinite}`,
+    `.bm${id}{stroke-dasharray:${bl};animation:bm${id} ${LOOP_SEC}s linear infinite}`,
+    `.mw${id}{transform-origin:${mx}px ${my}px;animation:mw${id} ${LOOP_SEC}s linear infinite}`,
+    `.sp${id}{transform-origin:${t.cx}px ${t.cy}px;animation:sp${id} ${LOOP_SEC}s linear infinite}`
   );
 
   perShotElements.push(
@@ -333,51 +336,51 @@ mechaTargets.forEach((t, i) => {
   );
 });
 
-// Freeze Mecha 100% stationary at mechaStageX from 45.0% -> 52.0% AND 80.5% -> 86.5%
+// Freeze Mecha stationary at mechaStageX during Rapid Launch (46.0%->49.0%) & Recovery (74.0%->80.5%)
 mechaStops.push(
-  [45.0, `transform:translateX(${f2(mechaStageX)}px);opacity:1`],
-  [52.0, `transform:translateX(${f2(mechaStageX)}px);opacity:1`],
-  [80.5, `transform:translateX(${f2(mechaStageX)}px);opacity:1`],
-  [86.5, `transform:translateX(${f2(mechaStageX)}px);opacity:1`],
-  [89.5, "transform:translateX(1280px);opacity:1"],
-  [90.5, "transform:translateX(1280px);opacity:0"],
+  [45.5, `transform:translateX(${f2(mechaStageX)}px);opacity:1`],
+  [49.0, `transform:translateX(${f2(mechaStageX)}px);opacity:1`],
+  [74.0, `transform:translateX(${f2(mechaStageX)}px);opacity:1`],
+  [80.2, `transform:translateX(${f2(mechaStageX)}px);opacity:1`],
+  [82.2, "transform:translateX(1280px);opacity:1"],
+  [83.0, "transform:translateX(1280px);opacity:0"],
   [100, "transform:translateX(1280px);opacity:0"]
 );
 turretStops.push(
-  [45.0, "transform:rotate(82deg)"],
-  [86.5, "transform:rotate(82deg)"],
-  [88.0, "transform:rotate(14deg)"],
+  [45.5, "transform:rotate(82deg)"],
+  [80.2, "transform:rotate(82deg)"],
+  [81.2, "transform:rotate(14deg)"],
   [100, "transform:rotate(14deg)"]
 );
 barrelStops.push([100, "transform:translateY(0px)"]);
 sledStops.push([100, "transform:translateY(0px)"]);
 thrusterStops.push(
-  [43.2, "opacity:0.85;transform:scaleX(1.0)"],
-  [45.0, "opacity:0;transform:scaleX(0.2)"],
-  [86.6, "opacity:0.95;transform:scaleX(1.35)"],
-  [89.8, "opacity:0;transform:scaleX(0.2)"],
+  [44.6, "opacity:0.85;transform:scaleX(1.0)"],
+  [45.5, "opacity:0;transform:scaleX(0.2)"],
+  [80.3, "opacity:0.95;transform:scaleX(1.35)"],
+  [82.4, "opacity:0;transform:scaleX(0.2)"],
   [100, "opacity:0;transform:scaleX(0.2)"]
 );
 
 // ----------------------------------------------------------------------------
-// 5. ACT 2: Bay-Locked 4-UAV Squadron (Strict Pre-Launch & Post-Dock Pinning)
+// 5. ACT 2–4: Distance-Weighted 22s UAV Squadron (46.0% -> 81.0%)
 // ----------------------------------------------------------------------------
-const LAUNCH_STARTS = [46.5, 47.2, 47.9, 48.6];
+const LAUNCH_STARTS = [46.25, 46.50, 46.75, 47.00];
 const uavPosCss = [];
 const uavBankCss = [];
 const uavDebugLog = [];
+let minLegMs = Infinity;
+let maxLegMs = 0;
 
 uavOrdered.forEach((targets, uavIdx) => {
   const launchStart = LAUNCH_STARTS[uavIdx];
-  const emergePct = launchStart + 0.8;
-  const fanOutPct = launchStart + 2.2;
+  const emergePct = launchStart + 0.75; // Clean vertical emerge from dorsal bay
+  const dockStart = 74.0;
+  const dockOver = 77.2 + uavIdx * 0.25;
+  const dockInside = dockOver + 0.75; // <= 78.7%, well before hatch closes at 80.2%
 
-  const dockStart = 81.0 + uavIdx * 0.35;
-  const dockOver = 83.8 + uavIdx * 0.35;
-  const dockInside = dockOver + 0.65; // <= 85.5%
-
-  const hiddenBayTransform = `transform:translate(${f2(bayX)}px,${f2(bayY + 6)}px) scale(0.45);opacity:0`;
-  const emergedBayTransform = `transform:translate(${f2(bayX)}px,${f2(bayY - 16)}px) scale(1);opacity:1`;
+  const hiddenBayTransform = `transform:translate(${f2(bayX)}px,${f2(bayY + 6)}px) scale(0.45);opacity:0;animation-timing-function:cubic-bezier(0.22,1,0.36,1)`;
+  const emergedBayTransform = `transform:translate(${f2(bayX)}px,${f2(bayY - 14)}px) scale(1);opacity:1;animation-timing-function:cubic-bezier(0.22,1,0.36,1)`;
 
   const posStops = [
     [0, hiddenBayTransform],
@@ -390,35 +393,64 @@ uavOrdered.forEach((targets, uavIdx) => {
   ];
 
   if (targets.length > 0) {
-    const D_START = fanOutPct;
-    const D_END = 80.5;
-    const dStep = (D_END - D_START) / targets.length;
+    const D_START = 49.0;
+    const D_END = 74.0;
+    const budget = D_END - D_START; // 25.0%
+
+    // Compute waypoints & Euclidean distances
     let prevX = bayX;
-
-    targets.forEach((t, i) => {
-      const t0 = D_START + i * dStep;
-      const tArrive = i === 0 ? fanOutPct : t0 + dStep * 0.42;
-      const tLock = tArrive + dStep * 0.08;
-      const tFire = tArrive + dStep * 0.34;
-      const tAfter = t0 + dStep * 0.92;
-
+    let prevY = bayY - 14;
+    const legs = targets.map((t) => {
       const offsetDx = uavIdx < 2 ? -12 : 12;
-      const wx = Math.max(40, Math.min(1160, t.cx + offsetDx));
+      const wx = clamp(t.cx + offsetDx, 40, 1160);
       const wy = Math.max(22, t.cy - 22);
-      const bankDeg = wx < prevX - 2 ? -7 : wx > prevX + 2 ? 7 : 0;
-
-      bankStops.push(
-        [i === 0 ? emergePct + 0.1 : t0 + 0.06, `transform:rotate(${bankDeg}deg)`],
-        [tArrive - 0.15, `transform:rotate(${bankDeg}deg)`],
-        [tArrive, "transform:rotate(0deg)"],
-        [tAfter, "transform:rotate(0deg)"]
-      );
-      posStops.push(
-        [tArrive, `transform:translate(${f2(wx)}px,${f2(wy)}px) scale(1);opacity:1`],
-        [tAfter, `transform:translate(${f2(wx)}px,${f2(wy)}px) scale(1);opacity:1`]
-      );
+      const dist = Math.hypot(wx - prevX, wy - prevY);
+      const weight = 14 + Math.pow(dist, 0.72);
+      const leg = { t, wx, wy, prevX, prevY, dist, weight };
       prevX = wx;
+      prevY = wy;
+      return leg;
+    });
 
+    const totalWeight = legs.reduce((s, l) => s + l.weight, 0);
+    let cursor = D_START;
+
+    legs.forEach((leg, i) => {
+      const span = (leg.weight / totalWeight) * budget;
+      const legMs = (span / 100) * LOOP_SEC * 1000;
+      if (legMs < minLegMs) minLegMs = legMs;
+      if (legMs > maxLegMs) maxLegMs = legMs;
+
+      const tStart = cursor;
+      const tArrive = cursor + span * 0.72; // Swift burst into silky deceleration over target
+      const tLock = Math.max(tStart + 0.05, tArrive - 0.30); // ~65ms pre-fire lock
+      const tFire = tArrive + 0.02; // Snap lock + instant fly-by pulse
+      const tEnd = cursor + span;
+      cursor = tEnd;
+
+      const bankDeg = clamp((leg.wx - leg.prevX) * 0.14, -14, 14);
+
+      if (i === 0) {
+        // Fan-out arc from emergePct -> D_START + span * 0.72
+        bankStops.push(
+          [emergePct + 0.05, `transform:rotate(${f2(bankDeg)}deg)`],
+          [tArrive - 0.12, `transform:rotate(${f2(bankDeg)}deg)`],
+          [tArrive, "transform:rotate(0deg)"]
+        );
+      } else {
+        bankStops.push(
+          [tStart + 0.04, `transform:rotate(${f2(bankDeg)}deg)`],
+          [tArrive - 0.10, `transform:rotate(${f2(bankDeg)}deg)`],
+          [tArrive, "transform:rotate(0deg)"]
+        );
+      }
+
+      posStops.push([
+        tArrive,
+        `transform:translate(${f2(leg.wx)}px,${f2(leg.wy)}px) scale(1);opacity:1;animation-timing-function:cubic-bezier(0.25,0.85,0.35,1)`,
+      ]);
+
+      const { t, wx, wy } = leg;
       const id = shotIdx++;
       cellTargetMap.set(`${t.w}-${t.d}`, id);
       const ox = f2(wx);
@@ -426,15 +458,15 @@ uavOrdered.forEach((targets, uavIdx) => {
       const bl = f2(Math.hypot(t.cx - wx, t.cy - (wy + 3.5)));
 
       perShotCss.push(
-        `@keyframes ls${id}{${monotonicStops([[0, "opacity:0"], [tLock - 0.04, "opacity:0"], [tLock, "opacity:0.45"], [tFire - 0.02, "opacity:0.45"], [tFire + 0.04, "opacity:0"], [100, "opacity:0"]])}}`,
-        `@keyframes rk${id}{${monotonicStops([[0, "opacity:0;transform:scale(1.3)"], [tLock - 0.04, "opacity:0;transform:scale(1.3)"], [tLock, "opacity:1;transform:scale(1)"], [tFire + 0.16, "opacity:1;transform:scale(1)"], [tFire + 0.35, "opacity:0;transform:scale(0.85)"], [100, "opacity:0"]])}}`,
-        `@keyframes bm${id}{${monotonicStops([[0, `opacity:0;stroke-dashoffset:${bl}`], [tFire - 0.03, `opacity:0;stroke-dashoffset:${bl}`], [tFire + 0.03, "opacity:1;stroke-dashoffset:0"], [tFire + 0.19, "opacity:1;stroke-dashoffset:0"], [tFire + 0.3, `opacity:0;stroke-dashoffset:-${bl}`], [100, "opacity:0"]])}}`,
-        `@keyframes sp${id}{${monotonicStops([[0, "opacity:0;transform:scale(0.3)"], [tFire, "opacity:0;transform:scale(0.3)"], [tFire + 0.1, "opacity:1;transform:scale(1)"], [tFire + 0.45, "opacity:0;transform:scale(1.5)"], [100, "opacity:0"]])}}`,
+        `@keyframes ls${id}{${monotonicStops([[0, "opacity:0"], [tLock - 0.04, "opacity:0"], [tLock, "opacity:0.5"], [tFire, "opacity:0.5"], [tFire + 0.04, "opacity:0"], [100, "opacity:0"]])}}`,
+        `@keyframes rk${id}{${monotonicStops([[0, "opacity:0;transform:scale(1.3)"], [tLock - 0.04, "opacity:0;transform:scale(1.3)"], [tLock, "opacity:1;transform:scale(1)"], [tFire + 0.18, "opacity:1;transform:scale(1)"], [tFire + 0.34, "opacity:0;transform:scale(0.85)"], [100, "opacity:0"]])}}`,
+        `@keyframes bm${id}{${monotonicStops([[0, `opacity:0;stroke-dashoffset:${bl}`], [tFire - 0.02, `opacity:0;stroke-dashoffset:${bl}`], [tFire + 0.03, "opacity:1;stroke-dashoffset:0"], [tFire + 0.25, "opacity:1;stroke-dashoffset:0"], [tFire + 0.34, `opacity:0;stroke-dashoffset:-${bl}`], [100, "opacity:0"]])}}`,
+        `@keyframes sp${id}{${monotonicStops([[0, "opacity:0;transform:scale(0.3)"], [tFire, "opacity:0;transform:scale(0.3)"], [tFire + 0.1, "opacity:1;transform:scale(1)"], [tFire + 0.42, "opacity:0;transform:scale(1.5)"], [100, "opacity:0"]])}}`,
         buildCellCss(id, tFire, t.w, t.color),
-        `.ls${id}{animation:ls${id} 30s linear infinite}`,
-        `.rk${id}{transform-origin:${t.cx}px ${t.cy}px;animation:rk${id} 30s linear infinite}`,
-        `.bm${id}{stroke-dasharray:${bl};animation:bm${id} 30s linear infinite}`,
-        `.sp${id}{transform-origin:${t.cx}px ${t.cy}px;animation:sp${id} 30s linear infinite}`
+        `.ls${id}{animation:ls${id} ${LOOP_SEC}s linear infinite}`,
+        `.rk${id}{transform-origin:${t.cx}px ${t.cy}px;animation:rk${id} ${LOOP_SEC}s linear infinite}`,
+        `.bm${id}{stroke-dasharray:${bl};animation:bm${id} ${LOOP_SEC}s linear infinite}`,
+        `.sp${id}{transform-origin:${t.cx}px ${t.cy}px;animation:sp${id} ${LOOP_SEC}s linear infinite}`
       );
 
       perShotElements.push(
@@ -446,10 +478,10 @@ uavOrdered.forEach((targets, uavIdx) => {
       );
     });
 
-    const retBank = bayX < prevX - 2 ? -7 : bayX > prevX + 2 ? 7 : 0;
+    const retBank = clamp((bayX - prevX) * 0.14, -14, 14);
     bankStops.push(
-      [dockStart + 0.06, `transform:rotate(${retBank}deg)`],
-      [dockOver - 0.15, `transform:rotate(${retBank}deg)`],
+      [dockStart + 0.08, `transform:rotate(${f2(retBank)}deg)`],
+      [dockOver - 0.15, `transform:rotate(${f2(retBank)}deg)`],
       [dockOver, "transform:rotate(0deg)"],
       [100, "transform:rotate(0deg)"]
     );
@@ -465,8 +497,8 @@ uavOrdered.forEach((targets, uavIdx) => {
 
   const n = uavIdx + 1;
   uavDebugLog.push({ id: `uav-${n}`, launchStart, hiddenBayTransform });
-  uavPosCss.push(`@keyframes uavPos${n}{${monotonicStops(posStops)}}\n.uav-${n}{animation:uavPos${n} 30s cubic-bezier(0.22,1,0.36,1) infinite}`);
-  uavBankCss.push(`@keyframes uavBank${n}{${monotonicStops(bankStops)}}\n.uav-b${n}{animation:uavBank${n} 30s ease-in-out infinite}`);
+  uavPosCss.push(`@keyframes uavPos${n}{${monotonicStops(posStops)}}\n.uav-${n}{animation:uavPos${n} ${LOOP_SEC}s cubic-bezier(0.25,0.85,0.35,1) infinite}`);
+  uavBankCss.push(`@keyframes uavBank${n}{${monotonicStops(bankStops)}}\n.uav-b${n}{animation:uavBank${n} ${LOOP_SEC}s ease-in-out infinite}`);
 });
 
 // ----------------------------------------------------------------------------
@@ -511,24 +543,24 @@ const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 280" widt
 <defs>
 <style>
 .m{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
-.mecha{animation:mechaPatrol 30s cubic-bezier(0.22,1,0.36,1) infinite}
-.sled{animation:sledRecoil 30s linear infinite}
-.turret-gimbal{transform-origin:${PIVOT_X}px ${PIVOT_Y}px;animation:turretRot 30s cubic-bezier(0.22,1,0.36,1) infinite}
-.turret-barrel{animation:barrelRecoil 30s linear infinite}
-.bay-hatch{animation:hatchSlide 30s cubic-bezier(0.22,1,0.36,1) infinite}
-.thruster{transform-origin:-38px 239px;animation:thrusterFlare 30s linear infinite}
-.uav-hover{animation:hoverBob 1.6s ease-in-out infinite}
+.mecha{animation:mechaPatrol ${LOOP_SEC}s cubic-bezier(0.22,1,0.36,1) infinite}
+.sled{animation:sledRecoil ${LOOP_SEC}s linear infinite}
+.turret-gimbal{transform-origin:${PIVOT_X}px ${PIVOT_Y}px;animation:turretRot ${LOOP_SEC}s cubic-bezier(0.22,1,0.36,1) infinite}
+.turret-barrel{animation:barrelRecoil ${LOOP_SEC}s linear infinite}
+.bay-hatch{animation:hatchSlide ${LOOP_SEC}s cubic-bezier(0.22,1,0.36,1) infinite}
+.thruster{transform-origin:-38px 239px;animation:thrusterFlare ${LOOP_SEC}s linear infinite}
+.uav-hover{animation:hoverBob 2.4s ease-in-out infinite}
 .uav-thr{animation:thrPulse 0.8s ease-in-out infinite}
-.wave-sweep{animation:waveRun 30s linear infinite}
+.wave-sweep{animation:waveRun ${LOOP_SEC}s linear infinite}
 @keyframes mechaPatrol{${monotonicStops(mechaStops)}}
 @keyframes turretRot{${monotonicStops(turretStops)}}
 @keyframes barrelRecoil{${monotonicStops(barrelStops)}}
 @keyframes sledRecoil{${monotonicStops(sledStops)}}
 @keyframes hatchSlide{${monotonicStops(hatchStops)}}
 @keyframes thrusterFlare{${monotonicStops(thrusterStops)}}
-@keyframes hoverBob{0%,100%{transform:translateY(-1.2px)}50%{transform:translateY(1.2px)}}
+@keyframes hoverBob{0%,100%{transform:translateY(-1.1px)}50%{transform:translateY(1.1px)}}
 @keyframes thrPulse{0%,100%{opacity:0.9}50%{opacity:0.3}}
-@keyframes waveRun{0%,87%{opacity:0;transform:translateX(0px)}87.5%{opacity:1;transform:translateX(0px)}97%{opacity:1;transform:translateX(${waveEndX}px)}97.8%,100%{opacity:0;transform:translateX(${waveEndX}px)}}
+@keyframes waveRun{0%,82%{opacity:0;transform:translateX(0px)}82.5%{opacity:1;transform:translateX(0px)}95%{opacity:1;transform:translateX(${waveEndX}px)}96.5%,100%{opacity:0;transform:translateX(${waveEndX}px)}}
 ${uavPosCss.join("\n")}
 ${uavBankCss.join("\n")}
 ${perShotCss.join("\n")}
@@ -658,11 +690,12 @@ const outPath = path.join(DIST_DIR, "mecha-commits.svg");
 fs.writeFileSync(outPath, svg, "utf8");
 const bytes = Buffer.byteLength(svg, "utf8");
 
+console.log(`Loop Duration: ${LOOP_SEC}s | Act1 Mecha: ${(0.46 * LOOP_SEC).toFixed(2)}s | Act2 Launch: ${(0.03 * LOOP_SEC).toFixed(2)}s | Act3 UAV Cleanup: ${(0.25 * LOOP_SEC).toFixed(2)}s | Act4 Recovery: ${(0.07 * LOOP_SEC).toFixed(2)}s | Act5 Wave: ${(0.14 * LOOP_SEC).toFixed(2)}s`);
+console.log(`UAV Transit Leg Duration: min=${minLegMs === Infinity ? 0 : minLegMs.toFixed(1)}ms, max=${maxLegMs.toFixed(1)}ms`);
 console.log(`Bay Anchor: bayX=${bayX}, bayY=${bayY}`);
 for (const u of uavDebugLog) {
   console.log(`${u.id} | 0% -> ${u.launchStart}%: ${u.hiddenBayTransform}`);
 }
-console.log(`Symbol Check: #sleek-uav present = ${svg.includes('id="sleek-uav"')}, #cad-drone absent = ${!svg.includes("cad-drone")}`);
 console.log(`Final SVG size: ${(bytes / 1024).toFixed(1)} KB (${bytes} bytes)`);
 
 if (bytes > 380 * 1024) {
