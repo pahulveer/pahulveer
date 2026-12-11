@@ -9,6 +9,7 @@ on:
       - main
     paths:
       - "scripts/generate-mecha-commits.mjs"
+      - "scripts/generate-stats-bar.mjs"
       - "fonts/**"
 
 permissions:
@@ -32,8 +33,10 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Generate mecha-commits.svg from live GraphQL contributions
-        run: node scripts/generate-mecha-commits.mjs
+      - name: Generate contribution-stats.svg & mecha-commits.svg from live GraphQL
+        run: |
+          node scripts/generate-stats-bar.mjs
+          node scripts/generate-mecha-commits.mjs
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GITHUB_USERNAME: pahulveer
